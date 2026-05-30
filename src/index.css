@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #1B2A4A;
+    background-color: #FDFBF7;
+    overflow-x: hidden;
+    min-width: 320px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Classic serif headings for elegance */
+  h1, h2 {
+    font-family: Georgia, Cambria, 'Times New Roman', Times, serif;
+    letter-spacing: -0.01em;
+  }
+
+  h3, h4, h5, h6 {
+    letter-spacing: -0.005em;
+  }
+
+  p {
+    margin-bottom: 1rem;
+  }
+
+  /* Ensure minimum touch target size for interactive elements */
+  a, button, [role="button"], select, input, textarea {
+    min-height: 44px;
+  }
+
+  input, select, textarea {
+    font-size: 16px; /* Prevents iOS zoom on focus */
+  }
+
+  /* Classic selection color */
+  ::selection {
+    background-color: rgba(212, 175, 55, 0.2);
+    color: #1B2A4A;
+  }
+}
+
+@layer components {
+  /* Classic section divider */
+  .section-divider {
+    @apply flex items-center justify-center gap-4 my-8;
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    @apply block w-16 h-px bg-gold/40;
+  }
+
+  /* Classic card style */
+  .classic-card {
+    @apply bg-white rounded-xl border border-gray-100 p-6 shadow-classic hover:shadow-classic-lg transition-all duration-200;
+  }
+
+  /* Gold accent underline for headings */
+  .heading-accent {
+    @apply relative pb-3;
+  }
+
+  .heading-accent::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-12 h-0.5 bg-gold rounded-full;
+  }
+
+  .heading-accent-center::after {
+    @apply left-1/2 -translate-x-1/2;
+  }
+}
+
+@layer utilities {
+  /* Reduced motion support - disables all animations and transitions */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
